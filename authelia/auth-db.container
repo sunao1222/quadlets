@@ -1,0 +1,24 @@
+[Unit]
+Description=auth-db container
+
+[Container]
+Image=docker.io/postgres:19
+ContainerName=auth-db
+Volume=auth-db.volume:/var/lib/postgresql
+Environment=POSTGRES_USER=authelia
+Secret=authelia_storage_postgres_password,type=env,target=POSTGRES_PASSWORD
+Network=auth-db.network
+AutoUpdate=registry
+
+HealthCmd=pg_isready -U authelia -d authelia
+HealthInterval=5s
+HealthRetries=3
+HealthStartPeriod=15s
+HealthTimeout=30s
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

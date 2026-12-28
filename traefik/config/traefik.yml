@@ -1,0 +1,53 @@
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: 'websecure'
+          scheme: 'https'
+
+  websecure:
+    address: ":443"
+    http3: {}
+    http:
+      tls:
+        certResolver: 'myresolver'
+
+#   metrics:
+#     address: :8899
+
+log:
+  level: 'INFO'
+
+accessLog:
+  filePath: '/logs/access.log'
+
+# metrics:
+#   prometheus:
+#     entryPoint: metrics
+#     addRoutersLabels: true
+
+api:
+  insecure: 'false'
+  dashboard: 'true'
+
+providers:
+  docker:
+    exposedByDefault: 'false'
+#   file:
+#     filename: /etc/traefik/external.yml
+
+certificatesResolvers:
+  myresolver:
+    acme:
+      email: 'mail@sunao1222.net'
+      storage: '/data/acme.json'
+      keyType: 'EC384'
+      # caServer: 'https://acme-staging-v02.api.letsencrypt.org/directory'
+      dnsChallenge:
+        provider: 'cloudflare'
+        delayBeforeCheck: 10
+        resolvers:
+          - "1.1.1.1:53"
+          - "8.8.8.8:53"

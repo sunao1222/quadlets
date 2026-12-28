@@ -1,0 +1,6 @@
+[Network]
+NetworkName=auth-db.network
+Driver=bridge
+Subnet=10.250.110.0/24
+Gateway=10.250.110.1
+Internal=true

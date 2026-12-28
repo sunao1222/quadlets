@@ -1,0 +1,6 @@
+[Network]
+NetworkName=matrix-federation.network
+Driver=bridge
+Subnet=10.250.40.0/24
+Gateway=10.250.40.1
+Options=isolate=true

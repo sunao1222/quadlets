@@ -1,0 +1,19 @@
+[Unit]
+Description=matrix-federation container
+
+[Container]
+Image=docker.io/nginx:stable
+ContainerName=matrix-federation
+Volume=./data/nginx/default.conf:/etc/nginx/conf.d/default.conf
+Volume=./data/nginx/www:/var/www
+Label=traefik.enable=true
+Label=traefik.http.routers.matrix-federation.rule="Host(`sunao1222.net`) && PathPrefix(`/.well-known/matrix/`)"
+Label=traefik.http.routers.matrix-federation.entrypoints=websecure
+Network=matrix-federation.network
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

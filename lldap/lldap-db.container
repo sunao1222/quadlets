@@ -1,0 +1,26 @@
+[Unit]
+Description=lldap-db container
+Requires=lldap-db-network.service
+After=lldap-db-network.service
+
+[Container]
+Image=docker.io/postgres:19
+ContainerName=lldap-db
+Volume=lldap-db.volume:/var/lib/postgresql
+Environment=POSTGRES_USER=lldap
+Secret=lldap_db_pass,type=env,target=POSTGRES_PASSWORD
+Network=lldap-db.network
+AutoUpdate=registry
+
+HealthCmd=pg_isready -U lldap -d lldap
+HealthInterval=5s
+HealthRetries=3
+HealthStartPeriod=15s
+HealthTimeout=30s
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,6 @@
+[Network]
+NetworkName=auth.network
+Driver=bridge
+Subnet=10.250.10.0/24
+Gateway=10.250.10.1
+Options=isolate=true

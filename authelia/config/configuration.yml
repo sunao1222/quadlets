@@ -1,0 +1,68 @@
+theme: "dark"
+
+server:
+  address: 'tcp://:9091'
+
+log:
+  level: 'debug'
+  file_path: '/var/log/authelia/authelia.log'
+
+authentication_backend:
+  ldap:
+    implementation: 'lldap'
+    address: 'ldap://lldap:3890'
+    base_dn: 'DC=sunao1222,DC=net'
+    user: 'UID=authelia,OU=people,DC=sunao1222,DC=net'
+
+access_control:
+  default_policy: 'deny'
+  rules:
+    - domain:
+      - 'hs.sunao1222.net'
+      - 'traefik.sunao1222.net'
+      - 'prometheus.sunao1222.net'
+      policy: 'two_factor'
+
+session:
+  name: 'authelia_session'
+  cookies:
+    - domain: 'sunao1222.net'
+      authelia_url: 'https://auth.sunao1222.net'
+      expiration: 3600
+      inactivity: 1800
+      default_redirection_url: 'https://traefik.sunao1222.net'
+
+totp:
+  disable: false
+  issuer: 'authelia.com'
+  algorithm: 'sha1'
+  digits: 6
+  period: 30
+  skew: 1
+  secret_size: 32
+  allowed_algorithms:
+    - 'sha1'
+  allowed_digits:
+    - 6
+  allowed_periods:
+    - 30
+  disable_reuse_security_policy: false
+
+webauthn:
+  enable_passkey_login: true
+  experimental_enable_passkey_uv_two_factors: true
+
+regulation:
+  max_retries: 3
+  find_time: 120
+  ban_time: 300
+
+storage:
+  postgres:
+    address: 'tcp://auth-db:5432'
+    database: 'authelia'
+    username: 'authelia'
+
+notifier:
+  filesystem:
+    filename: '/config/notification.txt'
