@@ -17,6 +17,7 @@ Label=traefik.enable=true
 Label=traefik.http.routers.dashboard.rule=Host(`traefik.sunao1222.net`)
 Label=traefik.http.routers.dashboard.entrypoints=websecure
 Label=traefik.http.routers.dashboard.service=api@internal
+Label=traefik.http.routers.dashboard.middlewares=authelia@docker
 PublishPort=80:80
 PublishPort=443:443/tcp
 PublishPort=443:443/udp
