@@ -2,7 +2,7 @@
 Description=matrix-federation container
 
 [Container]
-Image=docker.io/nginx:stable
+Image=docker.io/nginx:alpine
 ContainerName=matrix-federation
 Volume=./data/nginx/default.conf:/etc/nginx/conf.d/default.conf
 Volume=./data/nginx/www:/var/www
