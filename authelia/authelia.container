@@ -13,6 +13,7 @@ Volume=%S/containers/logs/authelia:/var/log/authelia
 Environment=TZ=Asia/Tokyo
 Environment=AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD_FILE=/run/secrets/authelia_authentication_backend_ldap_password
 Environment=AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE=/run/secrets/authelia_identity_validation_reset_password_jwt_secret
+Environment=AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE=/run/secrets/authelia_notifier_smtp_password
 Environment=AUTHELIA_SESSION_SECRET_FILE=/run/secrets/authelia_session_secret
 Environment=AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE=/run/secrets/authelia_storage_encryption_key
 Environment=AUTHELIA_STORAGE_POSTGRES_PASSWORD_FILE=/run/secrets/authelia_storage_postgres_password
@@ -26,6 +27,7 @@ Label=traefik.http.middlewares.authelia.forwardauth.authResponseHeaders=Remote-U
 Label=traefik.docker.network=auth.network
 Secret=authelia_authentication_backend_ldap_password
 Secret=authelia_identity_validation_reset_password_jwt_secret
+Secret=authelia_notifier_smtp_password
 Secret=authelia_session_secret
 Secret=authelia_storage_encryption_key
 Secret=authelia_storage_postgres_password

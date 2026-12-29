@@ -64,5 +64,9 @@ storage:
     username: 'authelia'
 
 notifier:
-  filesystem:
-    filename: '/config/notification.txt'
+  smtp:
+    address: 'submission://sunao1222.sakura.ne.jp:587'
+    username: 'auth@sunao1222.net'
+    sender: '"Authelia" <auth@sunao1222.net>'
+    subject: "[Authelia] {title}"
+    startup_check_address: 'mail@sunao1222.net'
