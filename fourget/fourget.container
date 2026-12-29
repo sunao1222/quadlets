@@ -1,0 +1,19 @@
+[Unit]
+Description=4get container
+
+[Container]
+Image=docker.io/luuul/4get:latest
+ContainerName=fourget
+Environment=FOURGET_PROTO=http
+Label=traefik.enable=true
+Label=traefik.http.routers.fourget.rule=Host(`4get.sunao1222.net`)
+Label=traefik.http.routers.fourget.entrypoints=websecure
+Network=fourget.network
+AutoUpdate=registry
+
+[Services]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

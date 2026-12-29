@@ -24,6 +24,7 @@ PublishPort=443:443/udp
 Network=auth.network
 Network=lldap-frontend.network
 Network=matrix-federation.network
+Network=fourget.network
 AutoUpdate=registry
 
 [Service]
