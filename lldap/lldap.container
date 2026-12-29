@@ -9,7 +9,7 @@ ContainerName=lldap
 Volume=%D/containers/appdata/lldap:/data
 Environment=TZ=Asia/Tokyo
 Environment=LLDAP_LDAP_BASE_DN=dc=sunao1222,dc=net
-Environment=LLDAP_LDAP_USER_EMAIL=mail@sunao1222.net
+Environment=LLDAP_LDAP_USER_EMAIL=admin@sunao1222.net
 Environment=LLDAP_KEY_SEED_FILE=/run/secrets/lldap_key_seed
 Environment=LLDAP_JWT_SECRET_FILE=/run/secrets/lldap_jwt_secret
 Environment=LLDAP_LDAP_USER_PASS_FILE=/run/secrets/lldap_ldap_user_pass
